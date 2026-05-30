@@ -1,0 +1,232 @@
+<?xml version="1.0" standalone="no"?>
+<!DOCTYPE entity PUBLIC "-//UC Berkeley//DTD MoML 1//EN"
+    "http://ptolemy.eecs.berkeley.edu/xml/dtd/MoML_1.dtd">
+<entity name="final" class="ptolemy.actor.TypedCompositeActor">
+    <property name="_createdBy" class="ptolemy.kernel.attributes.VersionAttribute" value="11.0.1">
+    </property>
+    <property name="Continuous Director" class="ptolemy.domains.continuous.kernel.ContinuousDirector">
+        <property name="stopTime" class="ptolemy.data.expr.Parameter" value="100.0">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[-65.0, 80.0]">
+        </property>
+    </property>
+    <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={-9, -9, 1938, 1158}, maximized=true}">
+    </property>
+    <property name="_vergilSize" class="ptolemy.actor.gui.SizeAttribute" value="[1708, 1028]">
+    </property>
+    <property name="_vergilZoomFactor" class="ptolemy.data.expr.ExpertParameter" value="1.5625000000000002">
+    </property>
+    <property name="_vergilCenter" class="ptolemy.data.expr.ExpertParameter" value="{354.1909547738693, 195.90341708542712}">
+    </property>
+    <entity name="AddSubtract" class="ptolemy.actor.lib.AddSubtract">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[35.0, 165.0]">
+        </property>
+    </entity>
+    <entity name="Const" class="ptolemy.actor.lib.Const">
+        <property name="value" class="ptolemy.data.expr.Parameter" value="0.0">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[-70.0, 155.0]">
+        </property>
+        <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+            <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="value">
+            </property>
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="40">
+            </property>
+        </property>
+    </entity>
+    <entity name="Integrator" class="ptolemy.domains.continuous.lib.Integrator">
+        <property name="initialState" class="ptolemy.actor.parameters.PortParameter" value="0.0">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[150.0, 165.0]">
+        </property>
+    </entity>
+    <entity name="Integrator2" class="ptolemy.domains.continuous.lib.Integrator">
+        <property name="initialState" class="ptolemy.actor.parameters.PortParameter" value="6.0">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[330.0, 165.0]">
+        </property>
+    </entity>
+    <entity name="Scale" class="ptolemy.actor.lib.Scale">
+        <property name="factor" class="ptolemy.data.expr.Parameter" value="0.2">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[200.0, 245.0]">
+        </property>
+        <property name="_flipPortsHorizontal" class="ptolemy.data.expr.Parameter" value="true">
+        </property>
+        <property name="_icon" class="ptolemy.vergil.icon.AttributeValueIcon">
+            <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="factor">
+            </property>
+        </property>
+    </entity>
+    <entity name="Scale2" class="ptolemy.actor.lib.Scale">
+        <property name="factor" class="ptolemy.data.expr.Parameter" value="0.4">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[280.0, 310.0]">
+        </property>
+        <property name="_flipPortsHorizontal" class="ptolemy.data.expr.Parameter" value="true">
+        </property>
+        <property name="_icon" class="ptolemy.vergil.icon.AttributeValueIcon">
+            <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="factor">
+            </property>
+        </property>
+    </entity>
+    <entity name="TimedPlotter" class="ptolemy.actor.lib.gui.TimedPlotter">
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={767, 370, 518, 373}, maximized=false}">
+        </property>
+        <property name="_plotSize" class="ptolemy.actor.gui.SizeAttribute" value="[500, 300]">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[800.0, 350.0]">
+        </property>
+        <configure>
+<?plotml <!DOCTYPE plot PUBLIC "-//UC Berkeley//DTD PlotML 1//EN"
+"http://ptolemy.eecs.berkeley.edu/xml/dtd/PlotML_1.dtd">
+<plot>
+<title>System Simulation Results (Topic 4)</title>
+<xRange min="0.0" max="100.0"/>
+<yRange min="-2.7725404314346687" max="6.0"/>
+</plot>?>
+        </configure>
+    </entity>
+    <entity name="CurrentTime" class="ptolemy.actor.lib.CurrentTime">
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[-80.0, 425.0]">
+        </property>
+    </entity>
+    <entity name="TrigFunction" class="ptolemy.actor.lib.TrigFunction">
+        <property name="function" class="ptolemy.data.expr.StringParameter" value="sin">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[45.0, 425.0]">
+        </property>
+        <property name="_icon" class="ptolemy.vergil.icon.AttributeValueIcon">
+            <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="function">
+            </property>
+        </property>
+    </entity>
+    <entity name="EquivalentModalOutput" class="ptolemy.actor.lib.Expression">
+        <property name="expression" class="ptolemy.kernel.util.StringAttribute" value="x &gt;= 1.0 || x &lt;= -1.0 ? x - s : x + s">
+        </property>
+        <property name="_icon" class="ptolemy.vergil.icon.BoxedValueIcon">
+            <property name="attributeName" class="ptolemy.kernel.util.StringAttribute" value="expression">
+            </property>
+            <property name="displayWidth" class="ptolemy.data.expr.Parameter" value="60">
+            </property>
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[600.0, 350.0]">
+        </property>
+        <port name="x" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+        </port>
+        <port name="s" class="ptolemy.actor.TypedIOPort">
+            <property name="input"/>
+        </port>
+    </entity>
+    <entity name="PeriodicSampler" class="ptolemy.domains.continuous.lib.PeriodicSampler">
+        <property name="samplePeriod" class="ptolemy.data.expr.Parameter" value="0.1">
+        </property>
+        <property name="microstep" class="ptolemy.data.expr.Parameter" value="0">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[435.0, 250.0]">
+        </property>
+        <property name="_rotatePorts" class="ptolemy.data.expr.Parameter" value="0">
+        </property>
+    </entity>
+    <entity name="PeriodicSamplerSin" class="ptolemy.domains.continuous.lib.PeriodicSampler">
+        <property name="samplePeriod" class="ptolemy.data.expr.Parameter" value="0.1">
+        </property>
+        <property name="microstep" class="ptolemy.data.expr.Parameter" value="0">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[270.0, 425.0]">
+        </property>
+    </entity>
+    <entity name="Initial curve" class="ptolemy.actor.lib.gui.TimedPlotter">
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={229, 597, 518, 373}, maximized=false}">
+        </property>
+        <property name="_plotSize" class="ptolemy.actor.gui.SizeAttribute" value="[500, 300]">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[570.0, 250.0]">
+        </property>
+        <configure>
+<?plotml <!DOCTYPE plot PUBLIC "-//UC Berkeley//DTD PlotML 1//EN"
+"http://ptolemy.eecs.berkeley.edu/xml/dtd/PlotML_1.dtd">
+<plot>
+<title>System Simulation Results (Topic 4)</title>
+<xRange min="0.0" max="100.0"/>
+<yRange min="-3.6272810318998836" max="6.0"/>
+</plot>?>
+        </configure>
+    </entity>
+    <entity name="sin signal" class="ptolemy.actor.lib.gui.TimedPlotter">
+        <property name="_windowProperties" class="ptolemy.actor.gui.WindowPropertiesAttribute" value="{bounds={228, 217, 518, 373}, maximized=false}">
+        </property>
+        <property name="_plotSize" class="ptolemy.actor.gui.SizeAttribute" value="[500, 300]">
+        </property>
+        <property name="_location" class="ptolemy.kernel.util.Location" value="[540.0, 425.0]">
+        </property>
+        <configure>
+<?plotml <!DOCTYPE plot PUBLIC "-//UC Berkeley//DTD PlotML 1//EN"
+"http://ptolemy.eecs.berkeley.edu/xml/dtd/PlotML_1.dtd">
+<plot>
+<title>System Simulation Results (Topic 4)</title>
+<xRange min="0.0" max="100.0"/>
+<yRange min="-0.9999902065507035" max="0.9999964903456066"/>
+</plot>?>
+        </configure>
+    </entity>
+    <relation name="r_acc" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="r_vel" class="ptolemy.actor.TypedIORelation">
+        <vertex name="v1" value="[245.0, 165.0]">
+        </vertex>
+    </relation>
+    <relation name="r_pos" class="ptolemy.actor.TypedIORelation">
+        <vertex name="v2" value="[370.0, 250.0]">
+        </vertex>
+    </relation>
+    <relation name="r_ctrl" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="r_time_top" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="r_sin_top" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="r_pos_sampled" class="ptolemy.actor.TypedIORelation">
+        <vertex name="vertex" value="[490.0, 250.0]">
+        </vertex>
+    </relation>
+    <relation name="r_zero" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="r_fb1" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="r_fb2" class="ptolemy.actor.TypedIORelation">
+    </relation>
+    <relation name="relation" class="ptolemy.actor.TypedIORelation">
+        <property name="width" class="ptolemy.data.expr.Parameter" value="-1">
+        </property>
+        <vertex name="vertex1" value="[470.0, 425.0]">
+        </vertex>
+    </relation>
+    <link port="AddSubtract.plus" relation="r_zero"/>
+    <link port="AddSubtract.minus" relation="r_fb1"/>
+    <link port="AddSubtract.minus" relation="r_fb2"/>
+    <link port="AddSubtract.output" relation="r_acc"/>
+    <link port="Const.output" relation="r_zero"/>
+    <link port="Integrator.derivative" relation="r_acc"/>
+    <link port="Integrator.state" relation="r_vel"/>
+    <link port="Integrator2.derivative" relation="r_vel"/>
+    <link port="Integrator2.state" relation="r_pos"/>
+    <link port="Scale.input" relation="r_vel"/>
+    <link port="Scale.output" relation="r_fb1"/>
+    <link port="Scale2.input" relation="r_pos"/>
+    <link port="Scale2.output" relation="r_fb2"/>
+    <link port="TimedPlotter.input" relation="r_ctrl"/>
+    <link port="CurrentTime.output" relation="r_time_top"/>
+    <link port="TrigFunction.input" relation="r_time_top"/>
+    <link port="TrigFunction.output" relation="r_sin_top"/>
+    <link port="EquivalentModalOutput.output" relation="r_ctrl"/>
+    <link port="EquivalentModalOutput.x" relation="r_pos_sampled"/>
+    <link port="EquivalentModalOutput.s" relation="relation"/>
+    <link port="PeriodicSampler.input" relation="r_pos"/>
+    <link port="PeriodicSampler.output" relation="r_pos_sampled"/>
+    <link port="PeriodicSamplerSin.input" relation="r_sin_top"/>
+    <link port="PeriodicSamplerSin.output" relation="relation"/>
+    <link port="Initial curve.input" relation="r_pos_sampled"/>
+    <link port="sin signal.input" relation="relation"/>
+</entity>
